@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AgroTek: Conoce cuánto vale tu cosecha antes de venderla, aunque no tengas señal. Descarga la app gratuita para Android.">
+  <title>AgroTek | Descarga la App para Android</title>
+  <style>
+    :root {
+      --verde-principal: #2e7d32;
+      --verde-brillante: #4caf50;
+      --verde-oscuro: #1b4332;
+      --verde-suave: #f2f8f4;
+      --verde-menta: #d8f3dc;
+      --blanco: #ffffff;
+      --texto-oscuro: #1c2b21;
+      --texto-suave: #4a5d52;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: var(--texto-oscuro);
+      background-color: var(--blanco);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ENCABEZADO (SOLO IMAGEN EXPANDIDA) */
+    header {
+      background-color: var(--blanco);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(27, 67, 50, 0.07);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .brand img {
+      height: 62px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+      display: block;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.1rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--verde-oscuro);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.35rem 0.5rem;
+      border-radius: 6px;
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    nav a:hover,
+    nav a:active {
+      color: var(--verde-principal);
+      background-color: var(--verde-suave);
+    }
+
+    /* SECCIÓN MISIÓN (TRACTOR EN ESCALA DE GRISES + VELO VERDE OSCURO) */
+    .hero-mision {
+      position: relative;
+      min-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3.5rem 1.25rem;
+      overflow: hidden;
+      color: var(--blanco);
+    }
+
+    .hero-mision::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url('pexels-eduraw-37099119.jpg') center/cover no-repeat;
+      filter: grayscale(100%) contrast(105%);
+      z-index: -2;
+    }
+
+    .hero-mision::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(27, 67, 50, 0.84), rgba(46, 125, 50, 0.72));
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--blanco);
+      padding: 0.4rem 1.1rem;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(1.75rem, 6vw, 2.9rem);
+      line-height: 1.2;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-content p {
+      font-size: clamp(1rem, 3.5vw, 1.15rem);
+      color: #edf7f0;
+      max-width: 640px;
+      margin: 0 auto 2rem;
+    }
+
+    .btn-ir-descarga {
+      display: inline-block;
+      width: 100%;
+      max-width: 300px;
+      background-color: var(--blanco);
+      color: var(--verde-oscuro);
+      text-decoration: none;
+      padding: 0.95rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-ir-descarga:hover {
+      background-color: var(--verde-menta);
+      transform: translateY(-2px);
+    }
+
+    /* SECCIÓN DESCRIPCIÓN Y BENEFICIOS (TARJETAS SIN BORDES) */
+    .seccion-info {
+      background-color: var(--blanco);
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.8rem 1.25rem;
+    }
+
+    .seccion-titulo {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .seccion-titulo h2 {
+      font-size: clamp(1.6rem, 5vw, 2.1rem);
+      color: var(--verde-oscuro);
+      margin-bottom: 0.65rem;
+    }
+
+    .seccion-titulo p {
+      color: var(--texto-suave);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1rem;
+    }
+
+    .grid-beneficios {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--verde-suave);
+      padding: 1.75rem 1.5rem;
+      border-radius: 16px;
+      border: none;
+      box-shadow: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card:hover {
+      background-color: #e7f5ec;
+      transform: translateY(-3px);
+    }
+
+    .card h3 {
+      color: var(--verde-principal);
+      font-size: 1.18rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .card p {
+      color: var(--texto-suave);
+      font-size: 0.96rem;
+    }
+
+    /* SECCIÓN DESCARGA (BOTÓN COQUETO EN VERDES Y BLANCO) */
+    .seccion-descarga {
+      background: linear-gradient(155deg, var(--verde-principal), var(--verde-oscuro));
+      color: var(--blanco);
+      text-align: center;
+      padding: 4rem 1.25rem;
+    }
+
+    .descarga-box {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .descarga-box h2 {
+      font-size: clamp(1.7rem, 5.5vw, 2.2rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .descarga-box p {
+      color: var(--verde-menta);
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+
+    .btn-apk {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+      max-width: 340px;
+      background-color: var(--blanco);
+      color: var(--verde-oscuro);
+      text-decoration: none;
+      padding: 1.15rem 2rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-apk:hover {
+      background-color: var(--verde-menta);
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-apk svg {
+      width: 24px;
+      height: 24px;
+      fill: var(--verde-principal);
+      flex-shrink: 0;
+    }
+
+    .nota-instalacion {
+      margin-top: 1.5rem;
+      font-size: 0.88rem;
+      color: #d8f3dc;
+      line-height: 1.5;
+    }
+
+    /* FOOTER (PLANTILLA REDES SOCIALES Y GMAIL) */
+    footer {
+      background-color: var(--verde-oscuro);
+      color: #e8f5e9;
+      padding: 3rem 1.25rem 2rem;
+    }
+
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.2rem;
+      padding-bottom: 2.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-col h3 {
+      color: var(--blanco);
+      font-size: 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-col p {
+      font-size: 0.94rem;
+      color: #d8f3dc;
+      margin-bottom: 0.8rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      list-style: none;
+    }
+
+    .social-links a {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--blanco);
+      text-decoration: none;
+      padding: 0.6rem 1.05rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .social-links a:hover {
+      background-color: var(--blanco);
+      color: var(--verde-oscuro);
+    }
+
+    .gmail-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      max-width: 260px;
+      background-color: var(--blanco);
+      color: var(--verde-oscuro);
+      text-decoration: none;
+      padding: 0.8rem 1.3rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-top: 0.3rem;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .gmail-btn:hover {
+      background-color: var(--verde-menta);
+      transform: translateY(-2px);
+    }
+
+    .correo-texto {
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+      color: #b7e4c7;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 1.5rem;
+      font-size: 0.85rem;
+      color: #b7e4c7;
+    }
+
+    /* AJUSTES PARA TABLET Y ESCRITORIO */
+    @media (min-width: 700px) {
+      .nav-container {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0.85rem 1.5rem;
+      }
+
+      .brand img {
+        height: 70px;
+      }
+
+      .grid-beneficios {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .btn-ir-descarga,
+      .btn-apk,
+      .gmail-btn {
+        width: auto;
+      }
+    }
+
+    @media (min-width: 980px) {
+      .grid-beneficios {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ENCABEZADO CON LOGO EXPANDIDO -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand" aria-label="Inicio de AgroTek">
+        <img src="agrotek1.png" alt="AgroTek">
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#mision">Misión</a></li>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#descargar">Descargar</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- MISIÓN CON IMAGEN DEL TRACTOR EN TONALIDAD GRIS -->
+    <section id="mision" class="hero-mision">
+      <div class="hero-content">
+        <span class="badge">Nuestra Misión</span>
+        <h1>Conoce cuánto vale tu cosecha antes de venderla, aunque no tengas señal</h1>
+        <p>
+          AgroTek apoya a los pequeños y medianos productores de Durango reduciendo la brecha de información al vender su frijol y otros cultivos. Ponemos datos oficiales en tus manos para negociar un precio justo.
+        </p>
+        <a href="#descargar" class="btn-ir-descarga">Ir a la descarga gratuita</a>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS SIN BORDES -->
+    <section id="beneficios" class="seccion-info">
+      <div class="seccion-titulo">
+        <h2>¿Por qué descargar AgroTek?</h2>
+        <p>
+          Información oficial del mercado agrícola en una aplicación gratuita, rápida y pensada para el campo.
+        </p>
+      </div>
+
+      <div class="grid-beneficios">
+        <article class="card">
+          <h3>Funciona sin internet</h3>
+          <p>
+            Diseñada con enfoque <strong>offline-first</strong>: guarda los precios en tu celular para consultarlos en tu parcela aunque no tengas señal.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Precios oficiales verificables</h3>
+          <p>
+            Actualiza semanalmente los precios al mayoreo del <strong>SNIIM</strong> y datos de producción del <strong>SIAP</strong>, siempre con fecha y fuente.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Calculadora de ingreso neto</h3>
+          <p>
+            Compara ofertas descontando transporte y gastos de producción para elegir al comprador que te deja mayor ganancia.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Tendencia y estacionalidad</h3>
+          <p>
+            Revisa el histórico semanal y descubre en qué meses suele subir el precio para decidir si conviene vender ahora o esperar.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Rendimiento regional</h3>
+          <p>
+            Compara tus toneladas por hectárea y el precio medio rural con los promedios oficiales de tu municipio.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Sencilla y 100% gratuita</h3>
+          <p>
+            Letra grande, alto contraste, íconos claros y lenguaje directo. Sin suscripciones ni costos para el productor.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BOTÓN DE DESCARGA -->
+    <section id="descargar" class="seccion-descarga">
+      <div class="descarga-box">
+        <h2>Lleva AgroTek en tu celular</h2>
+        <p>
+          Descarga el instalador oficial para Android (APK) y negocia tu cosecha con datos reales hoy mismo.
+        </p>
+
+        <!-- REEMPLAZA "agrotek.apk" POR EL NOMBRE EXACTO DE TU ARCHIVO APK -->
+        <a href="agrotek.apk" download class="btn-apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 20h14v-2H5v2zm7-18v12.17l3.59-3.58L17 12l-5 5-5-5 1.41-1.41L11 14.17V2h1z"/>
+          </svg>
+          Descargar AgroTek (.APK)
+        </a>
+
+        <p class="nota-instalacion">
+          Compatible con Android • Gratuita • Si tu celular lo pide, activa "Instalar apps de fuentes desconocidas" en Ajustes.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER CON PLANTILLA DE REDES SOCIALES Y GMAIL -->
+  <footer id="contacto">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>AgroTek</h3>
+        <p>
+          Herramienta móvil desarrollada para fortalecer la toma de decisiones de los productores agrícolas de Durango.
+        </p>
+      </div>
+
+      <!-- PLANTILLA DE REDES SOCIALES (RELLENA TUS ENLACES) -->
+      <div class="footer-col">
+        <h3>Redes Sociales</h3>
+        <p>Síguenos para conocer actualizaciones y nuevas versiones:</p>
+        <ul class="social-links">
+          <li><a href="https://facebook.com/TU_PAGINA" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://instagram.com/TU_USUARIO" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://wa.me/521TU_NUMERO" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://github.com/TU_USUARIO" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+
+      <!-- PLANTILLA DE GMAIL (CAMBIA tu.correo@gmail.com) -->
+      <div class="footer-col">
+        <h3>Envíanos un mensaje</h3>
+        <p>¿Tienes dudas o comentarios sobre la aplicación?</p>
+        <a href="mailto:saviorcode1@gmail.com?subject=Mensaje%20desde%20la%20web%20de%20AgroTek" class="gmail-btn">
+          ✉ Enviar correo a Gmail
+        </a>
+        <p class="correo-texto">
+          Correo: saviorcode1@gmail.com
+        </p>
+      </div>
+    </div>
+
+    <div class="copyright">
+      &copy; 2026 AgroTek. Todos los derechos reservados.
+    </div>
+  </footer>
+
+</body>
+</html>
